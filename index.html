@@ -20,8 +20,7 @@ img{display:block;pointer-events:none;user-select:none}
 .app{width:min(calc(100% - 28px),1660px);margin:auto;padding:14px 0}
 .icon{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .game{display:grid;gap:12px}
-.park{display:grid;grid-template-columns:minmax(0,1fr) clamp(264px,24%,337px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"controls controls" "stage sample";gap:10px 16px;position:relative;isolation:isolate;overflow:hidden;height:clamp(560px,calc(100svh - 156px),795px);padding:14px 16px 16px;border:1px solid #d5e5d9;border-radius:25px;background:#b0e1f2 var(--park-image) center bottom/cover no-repeat;box-shadow:var(--shadow)}
-.game[data-mode="count"] .park{height:clamp(588px,calc(100svh - 28px),935px)}
+.park{display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--side);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"controls controls controls" "heroes stage sample";--side:clamp(185px,21%,304px);gap:10px 16px;position:relative;isolation:isolate;overflow:hidden;height:clamp(610px,calc(100svh - 28px),980px);padding:14px 16px 16px;border:1px solid #d5e5d9;border-radius:25px;background:#b0e1f2 var(--park-image) center bottom/cover no-repeat;box-shadow:var(--shadow)}
 .park::after{content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px #ffffff36;z-index:8}
 .game-controls{grid-area:controls;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;z-index:4}
 .game-actions{display:flex;align-items:center;gap:8px}
@@ -33,13 +32,13 @@ img{display:block;pointer-events:none;user-select:none}
 .mode:hover{background:#fff8f4}
 .mode[aria-pressed="true"]{border-color:#ead9ec;background:#fffdfa;color:#673e80;box-shadow:0 2px 4px #683b3210}
 .stage{grid-area:stage;position:relative;isolation:isolate;container-type:size;min-width:0;min-height:0}
-.wheel{--angle:0deg;position:absolute;z-index:2;width:min(110cqw,calc(110cqh - 5px),730px);aspect-ratio:1;bottom:-3cqh;left:50%;transform:translateX(-50%);isolation:isolate}
+.wheel{--angle:0deg;position:absolute;z-index:2;width:min(118cqw,calc(111cqh - 5px),802px);aspect-ratio:1;bottom:-3cqh;left:50%;transform:translateX(-50%);isolation:isolate}
 .wheel-support,.wheel-frame,.axle{position:absolute;pointer-events:none;object-fit:contain}
 .wheel-support{width:47.15%;top:44%;left:50%;transform:translateX(-50%)}
 .rotor{position:absolute;inset:0;z-index:1;transform-origin:50% 46%;transform:rotate(var(--angle))}
 .wheel-frame{width:81.25%;top:46%;left:50%;transform:translate(-50%,-50%)}
 .axle{z-index:3;top:46%;left:50%;width:12%;transform:translate(-50%,-50%)}
-.seat-wrap{position:absolute;z-index:2;width:15.72%;aspect-ratio:368/332;transform:translate(-50%,-15%);pointer-events:none}
+.seat-wrap{position:absolute;z-index:2;width:17.1%;aspect-ratio:368/332;transform:translate(-50%,-15%);pointer-events:none}
 .seat{position:relative;width:100%;height:100%;padding:0;border:0;background:none;transform-origin:50% 15%;transform:rotate(calc(-1 * var(--angle)));pointer-events:auto;outline-offset:1px!important;touch-action:manipulation}
 .seat:focus-visible{border-radius:34%}
 .cabin{position:absolute;inset:0;background:var(--cabin-image) center/contain no-repeat;transition:filter .16s}
@@ -47,7 +46,7 @@ img{display:block;pointer-events:none;user-select:none}
 .cabin-number{position:absolute;display:grid;place-items:center;left:76.6%;top:80.6%;transform:translate(-50%,-50%);min-width:17px;width:18.9%;min-height:14px;height:16.5%;border:1px solid var(--cabin-dark);border-radius:4px;background:#fff6dd;color:#543622;font-size:clamp(10px,1.85cqh,13px);font-weight:800;line-height:1}
 .seat-plus{position:absolute;left:40%;top:43%;width:20%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:1px dashed #94632a;color:#8b622d;opacity:.82}
 .seat-plus .icon{width:62%;height:62%}
-.seat .portrait{position:absolute;left:17%;top:37%;width:66%;height:35%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 2px #794f6550)}
+.seat .portrait{position:absolute;left:13%;top:29%;width:74%;height:43%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 2px #794f6550)}
 .seat[data-filled="true"] .seat-plus{display:none}
 .seat[data-filled="true"]{cursor:default}
 .seat[data-filled="false"]:hover .cabin,.seat.is-over .cabin{filter:brightness(1.08) drop-shadow(0 0 3px #fff4bf) drop-shadow(0 0 4px #8750a3)}
@@ -62,7 +61,7 @@ img{display:block;pointer-events:none;user-select:none}
 .stage-note[data-tone="success"]{color:#2c614d;background:#effaf1}
 .stage-note:empty{display:none}
 .sample,.queue{background:var(--white);border:1px solid #eedfd3;border-radius:23px;box-shadow:var(--shadow)}
-.sample{grid-area:sample;align-self:center;display:flex;flex-direction:column;min-width:0;height:min(100%,535px);padding:21px 18px 17px;background:#fffdf7f0}
+.sample{grid-area:sample;align-self:center;display:flex;flex-direction:column;min-width:0;height:min(100%,535px);padding:21px 18px 17px;background:#fffaf0d9}
 .panel-title{display:flex;align-items:center;gap:11px}
 .panel-icon{display:grid;flex:none;place-items:center;width:41px;height:41px;border-radius:13px;background:#f0e6f7;color:#72468a}
 .panel-icon .icon{width:22px;height:22px}
@@ -82,7 +81,7 @@ img{display:block;pointer-events:none;user-select:none}
 .feedback{min-height:36px;color:var(--muted);font-size:12px;line-height:1.3}
 .feedback[data-tone="wrong"]{color:#9a343f}
 .feedback[data-tone="success"]{color:#27614a}
-.ticket-preview{display:grid;align-items:center;flex:1;min-height:100px;margin:20px 0;padding:16px;border:1px dashed #e0c9e6;border-radius:20px;background:#fbf5fc;text-align:center}
+.ticket-preview{display:grid;align-items:center;flex:1;min-height:100px;margin:20px 0;padding:16px;border:1px solid #e0c9e680;border-radius:20px;background:#fbf5fc88;text-align:center}
 .ticket-preview p{color:var(--muted);font-size:14px}
 .active-ticket{display:grid;gap:8px;justify-items:center}
 .active-ticket .portrait{width:min(170px,100%);height:154px;object-fit:contain}
@@ -90,36 +89,33 @@ img{display:block;pointer-events:none;user-select:none}
 .ticket{display:grid;place-items:center;min-width:0;width:100%;min-height:34px;padding:3px 2px;border:1px solid #e4c472;border-radius:7px;background:#fff8dd;color:#644315;font-size:16px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
 .star-tray{display:grid;grid-template-columns:repeat(var(--columns),var(--star-size,10px));justify-content:center;gap:2px}
 .ticket-star{width:var(--star-size,10px);aspect-ratio:1;background:#ac6610;clip-path:polygon(50% 2%,64% 34%,99% 38%,73% 61%,79% 96%,50% 79%,21% 96%,27% 61%,1% 38%,36% 34%)}
-.game[data-mode="count"] .ticket-preview{grid-template-rows:minmax(0,1fr)}
+.ticket-preview{grid-template-rows:minmax(0,1fr)}
 .count-hero{align-self:stretch;grid-template-rows:minmax(0,1fr) auto auto;width:100%;min-height:0;padding:0;border:0;background:none;cursor:grab;touch-action:none;user-select:none}
 .count-hero:active{cursor:grabbing}
 .count-hero:focus-visible{border-radius:12px}
 .count-hero .portrait{align-self:end;width:min(206px,100%);height:100%;min-height:0;max-height:188px;animation:pop .26s ease-out}
 .count-hero .hero-name{font-size:16px}
-.queue{display:grid;grid-template-columns:145px minmax(0,1fr);align-items:center;gap:14px;padding:13px 15px 14px}
-.queue-copy p{margin-top:6px;color:var(--muted);font-size:12px}
-.heroes{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
-.hero{--tile:#fbefe6;position:relative;display:grid;grid-template-rows:62px auto;align-content:center;justify-items:center;gap:4px;min-width:0;min-height:94px;border:1px solid color-mix(in srgb,var(--tile) 80%,#a27b92);border-radius:15px;padding:5px 4px;background:var(--tile);touch-action:none;cursor:grab;user-select:none;transition:border-color .16s,transform .16s,box-shadow .16s,background .16s}
-.game[data-mode="examples"] .hero{grid-template-rows:52px auto 34px}
+.queue{grid-area:heroes;align-self:center;display:grid;gap:12px;padding:13px 10px 14px;background:#fffaf0d9;text-align:center}
+.heroes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.hero{--tile:#fbefe6;position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;border:1px solid color-mix(in srgb,var(--tile) 80%,#a27b92);border-radius:15px;padding:5px 4px;background:var(--tile);touch-action:none;cursor:grab;user-select:none;transition:border-color .16s,transform .16s,box-shadow .16s,background .16s}
 .hero:hover:not(:disabled){transform:translateY(-3px);border-color:#be95cd;box-shadow:0 4px 10px #683b3220}
 .hero:active:not(:disabled){cursor:grabbing}
-.hero .portrait{width:94%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 2px #683b3224)}
+.hero .portrait{width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 3px 2px #683b3224)}
 .hero-name{font-size:12px;font-weight:800;line-height:1.2;text-align:center;overflow-wrap:anywhere}
 .hero[aria-pressed="true"]{outline:2px solid #8750a3;outline-offset:1px;box-shadow:inset 0 0 0 2px white}
 .hero:disabled{cursor:default;background:#f8f5f1;border-color:#ebe3df;color:#6d616a}
 .hero:disabled .portrait{opacity:.35}
-.hero:disabled .ticket{opacity:.62}
 .hero:disabled::after{content:"✓";display:grid;place-items:center;position:absolute;right:5px;top:5px;width:19px;aspect-ratio:1;border-radius:50%;color:#2c654a;background:#def1e6;font-size:12px;font-weight:800}
 .drag-ghost{pointer-events:none;position:fixed;top:0;left:0;z-index:100;object-fit:contain;filter:drop-shadow(0 5px 5px #5c3a5966);width:75px;height:75px}
 .confetti{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}
 .confetti i{position:absolute;left:var(--x);top:-10%;width:var(--size);height:calc(var(--size) * 1.35);border-radius:2px;background:var(--color);animation:fall var(--time) var(--delay) ease-in 2}
 @keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate(var(--drift),var(--fall)) rotate(620deg);opacity:.7}}
-@media(max-width:1080px){.park{grid-template-columns:minmax(0,1fr) minmax(242px,28%);padding:12px;column-gap:9px}.sample{padding:15px 13px 13px}.queue{grid-template-columns:1fr;gap:9px;padding:12px}.queue-copy{display:flex;align-items:baseline;gap:10px}.queue-copy p{margin:0}.heroes{gap:7px}}
-@media(max-width:890px){.heroes{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:760px){
+@media(max-width:1080px){.park{padding:12px;column-gap:8px}.sample{padding:15px 12px 13px}}
+@media(max-width:880px){
  .app{width:calc(100% - 14px);padding:7px 0 10px}
  .game{gap:8px}
- .park,.game[data-mode="count"] .park{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"controls" "sample" "stage";gap:8px;padding:8px;background:#b0e1f2}
+ .park{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,auto) auto;grid-template-areas:"controls" "sample" "heroes" "stage";gap:8px;padding:8px;background:#b0e1f2}
+ .game:not([data-mode="pattern"]) .park{grid-template-rows:auto auto auto;grid-template-areas:"controls" "sample" "stage"}
  .park::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--park-image) center bottom/100% clamp(247px,67vw,480px) no-repeat;mask-image:linear-gradient(to bottom,transparent 50%,black 76%);pointer-events:none}
  .game-controls{gap:5px}
  .modes{flex:1;padding:3px;gap:2px;border-radius:11px}.mode{flex:1;padding:6px 6px;border-radius:8px;font-size:12px}
@@ -139,8 +135,8 @@ img{display:block;pointer-events:none;user-select:none}
  .active-ticket{height:40px;display:flex;justify-content:center;align-items:center}
  .active-ticket .portrait{width:33px;height:39px}
  .active-ticket .ticket{width:auto;min-height:30px;padding:3px 8px;font-size:21px;--star-size:12px}
- .game[data-mode="count"] .tip{display:block;grid-column:1/-1;grid-row:2;margin-top:5px;font-size:12px}
- .game[data-mode="count"] .ticket-preview{grid-row:3;min-height:98px;height:98px;padding:6px}
+ .sample:has(.ticket-preview:not([hidden])) .tip{display:block;grid-column:1/-1;grid-row:2;margin-top:5px;font-size:12px}
+ .ticket-preview{grid-row:3;min-height:98px;height:98px;padding:6px}
  .count-hero{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;justify-content:center;height:100%;gap:5px 13px}
  .count-hero .portrait{grid-row:1/3;align-self:center;width:78px;height:81px}
  .count-hero .hero-name{align-self:end;font-size:14px}
@@ -148,15 +144,11 @@ img{display:block;pointer-events:none;user-select:none}
  .stage{height:clamp(313px,98vw,535px)}
  .wheel{width:min(110cqw,calc(110cqh - 5px),583px)}
  .stage-note{top:0;left:4px;max-width:calc(100% - 8px);font-size:11px;padding:5px 7px}
- .queue{grid-template-columns:1fr;gap:7px;padding:8px 9px 9px}
- .queue-copy{display:flex;align-items:baseline;justify-content:space-between;gap:5px}.queue-copy p{margin:0;font-size:10px}
- .heroes{gap:5px}.hero{border-radius:9px;grid-template-rows:clamp(34px,10vw,57px) auto;min-height:0;padding:3px 2px}
- .game[data-mode="examples"] .hero{grid-template-rows:clamp(32px,9vw,52px) auto 29px}
- .hero .ticket{min-height:29px;font-size:14px;--star-size:8px}
- .hero-name{font-size:clamp(8.5px,2.45vw,12px)}.hero:disabled::after{right:2px;top:2px;width:14px;font-size:9px}
+ .queue{gap:5px;padding:6px 9px 8px}
+ .heroes{width:min(100%,340px);justify-self:center}
+ .hero{border-radius:9px;max-height:51px;padding:2px}
 }
-@media(max-width:360px){.queue-copy p{font-size:9px}.hero-name{font-size:8px}}
-@media(max-width:375px){.hero .ticket{--star-size:7px}.hero .star-tray{gap:1px}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -191,7 +183,6 @@ img{display:block;pointer-events:none;user-select:none}
         </div>
         <div class="ticket-preview" id="ticket-preview">
           <p id="ticket-prompt">Выбери героя, чтобы рассмотреть его билет.</p>
-          <div class="active-ticket" id="active-ticket" hidden></div>
           <button class="active-ticket count-hero" id="count-hero" type="button" aria-describedby="mode-tip" hidden></button>
         </div>
         <div class="sample-progress">
@@ -212,12 +203,11 @@ img{display:block;pointer-events:none;user-select:none}
         <div class="confetti" id="confetti" aria-hidden="true"></div>
         <p class="stage-note" id="stage-note" aria-hidden="true"></p>
       </section>
+      <section class="queue" id="queue" aria-labelledby="queue-title" hidden>
+        <h2 id="queue-title">Герои</h2>
+        <div class="heroes" id="heroes"></div>
+      </section>
     </div>
-
-    <section class="queue" id="queue" aria-labelledby="queue-title" hidden>
-      <div class="queue-copy"><h2 id="queue-title">Герои</h2><p>Нажми на героя или перетащи его.</p></div>
-      <div class="heroes" id="heroes"></div>
-    </section>
   </main>
 </div>
 <div id="live" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></div>
@@ -300,7 +290,6 @@ const modeTip = document.getElementById("mode-tip");
 const modeButtons = [...document.querySelectorAll(".mode")];
 const ticketPreview = document.getElementById("ticket-preview");
 const ticketPrompt = document.getElementById("ticket-prompt");
-const activeTicket = document.getElementById("active-ticket");
 const countHero = document.getElementById("count-hero");
 const queue = document.getElementById("queue");
 const heroes = document.getElementById("heroes");
@@ -395,10 +384,8 @@ function buildBoard() {
     hero.className = "hero";
     hero.dataset.animal = index;
     hero.style.setProperty("--tile", animal.tile);
-    const name = document.createElement("span");
-    name.className = "hero-name";
-    name.textContent = animal.name;
-    hero.append(portrait(animal), name);
+    hero.setAttribute("aria-label", animal.name);
+    hero.append(portrait(animal));
     hero.addEventListener("click", event => {
       if (suppressClick === hero && event.detail > 0) {
         suppressClick = null;
@@ -469,14 +456,13 @@ function announce(message, tone = "default", showOnStage = true) {
 
 function select(index, showMessage = true) {
   selected = index;
-  stage.classList.toggle("has-selection", mode !== "count" && selected !== null);
+  stage.classList.toggle("has-selection", mode === "pattern" && selected !== null);
   heroButtons.forEach((hero, animalIndex) => hero.setAttribute("aria-pressed", String(animalIndex === selected)));
-  const showCountHero = mode === "count" && index !== null;
-  const showExample = mode === "examples" && index !== null;
-  ticketPrompt.hidden = showCountHero || showExample;
-  ticketPrompt.textContent = mode === "count" ? "Все герои на местах!" : "Выбери героя, чтобы рассмотреть его билет.";
-  countHero.hidden = !showCountHero;
-  if (showCountHero) {
+  const showTicketHero = mode !== "pattern" && index !== null;
+  ticketPrompt.hidden = showTicketHero;
+  ticketPrompt.textContent = "Все герои на местах!";
+  countHero.hidden = !showTicketHero;
+  if (showTicketHero) {
     const animal = animals[index];
     const name = document.createElement("span");
     name.className = "hero-name";
@@ -485,8 +471,6 @@ function select(index, showMessage = true) {
   } else {
     countHero.replaceChildren();
   }
-  activeTicket.hidden = !showExample;
-  activeTicket.replaceChildren(...(showExample ? [portrait(animals[index]), makeTicket(index)] : []));
   if (!showMessage) return;
   if (index === null) {
     announce(modes[mode].prompt, "default", false);
@@ -549,17 +533,13 @@ function setupRound(firstRound = false) {
     sample.replaceChildren(portrait(animal), number);
     sample.setAttribute("aria-label", "Кабинка " + (index + 1) + " — " + animal.name);
   });
-  heroButtons.forEach((hero, animalIndex) => {
-    hero.disabled = false;
-    hero.querySelector(".ticket")?.remove();
-    if (mode === "examples") hero.append(makeTicket(animalIndex));
-  });
-  heroes.replaceChildren(...(mode === "count" ? [] : queueOrder.map(index => heroButtons[index])));
+  heroButtons.forEach(hero => { hero.disabled = false; });
+  heroes.replaceChildren(...(mode === "pattern" ? queueOrder.map(index => heroButtons[index]) : []));
   seats.forEach((seat, index) => {
     seat.classList.remove("is-right", "is-wrong", "is-over");
     renderSeat(index);
   });
-  select(mode === "count" ? queueOrder[0] : null, false);
+  select(mode === "pattern" ? null : queueOrder[0], false);
   renderProgress();
   announce(modes[mode].prompt, "default", false);
 }
@@ -572,14 +552,14 @@ function changeMode(nextMode, firstRound = false) {
   modeTip.textContent = modes[mode].tip;
   sampleMap.hidden = mode !== "pattern";
   ticketPreview.hidden = mode === "pattern";
-  queue.hidden = mode === "count";
+  queue.hidden = mode !== "pattern";
   setupRound(firstRound);
 }
 
-function placeSelected(seatIndex) {
+function placeSelected(seatIndex, fromDrag = false) {
   if (phase !== "playing") return;
   if (selected === null) {
-    announce("Сначала выбери героя внизу.");
+    announce("Сначала выбери героя.");
     return;
   }
   const seat = seats[seatIndex];
@@ -591,7 +571,10 @@ function placeSelected(seatIndex) {
     seat.classList.add("is-wrong");
     strikeTimeout = setTimeout(() => seat.classList.remove("is-wrong"), 400);
     announce(occupants[seatIndex] === null ? modes[mode].correction : "Эта кабинка уже занята.", "wrong");
-    return;
+    if (mode === "examples" && !fromDrag && !reducedMotion.matches) {
+      countHero.animate?.([{translate:"0"},{translate:"12px -6px"},{translate:"0"}], 260);
+    }
+    return false;
   }
   const restoreKeyboardFocus = document.activeElement === seat;
   occupants[seatIndex] = animalIndex;
@@ -600,7 +583,7 @@ function placeSelected(seatIndex) {
   renderSeat(seatIndex);
   heroButtons[animalIndex].disabled = true;
   const filled = renderProgress();
-  select(mode === "count" ? (queueOrder[filled] ?? null) : null, false);
+  select(mode === "pattern" ? null : (queueOrder[filled] ?? null), false);
   if (filled === animals.length) {
     startRide();
     if (restoreKeyboardFocus) document.getElementById("restart").focus({preventScroll:true});
@@ -608,7 +591,7 @@ function placeSelected(seatIndex) {
   }
   announce(animals[animalIndex].name + " на месте!", "success");
   if (restoreKeyboardFocus) {
-    const next = mode === "count" ? countHero : heroes.querySelector(".hero:not(:disabled)");
+    const next = mode === "pattern" ? heroes.querySelector(".hero:not(:disabled)") : countHero;
     next?.focus({preventScroll:true});
   }
 }
@@ -671,7 +654,7 @@ function moveDrag(event) {
     drag.ghost = portrait(animals[drag.index]);
     drag.ghost.className = "drag-ghost";
     document.body.append(drag.ghost);
-    if (mode !== "count") select(drag.index, false);
+    if (mode === "pattern") select(drag.index, false);
   }
   if (event.cancelable) event.preventDefault();
   drag.ghost.style.transform = "translate(" + (event.clientX - 37.5) + "px," + (event.clientY - 52) + "px)";
@@ -693,12 +676,22 @@ document.addEventListener("pointermove", moveDrag, {passive:false});
 document.addEventListener("pointerup", event => {
   if (!drag || event.pointerId !== drag.pointerId) return;
   const { ghost, hero } = drag;
+  const {x, y} = drag;
   cancelDrag();
   if (!ghost) return;
   suppressClick = hero;
   const seat = seatAt(event.clientX, event.clientY);
-  if (seat) placeSelected(Number(seat.dataset.index));
-  else announce(animals[selected].name + " ждёт. Выбери кабинку.");
+  if (seat) {
+    const placed = placeSelected(Number(seat.dataset.index), true);
+    if (placed === false && mode === "examples" && !reducedMotion.matches && ghost.animate) {
+      document.body.append(ghost);
+      const back = ghost.animate([
+        {transform:ghost.style.transform},
+        {transform:"translate(" + (x - 37.5) + "px," + (y - 52) + "px)"}
+      ], {duration:310,easing:"ease-out",fill:"forwards"});
+      back.finished.then(() => ghost.remove(), () => ghost.remove());
+    }
+  } else announce(animals[selected].name + " ждёт. Выбери кабинку.");
 });
 document.addEventListener("pointercancel", event => {
   if (drag && event.pointerId === drag.pointerId) cancelDrag();
@@ -742,36 +735,3 @@ changeMode(mode, true);
 </script>
 </body>
 </html>
-
-<!-- Open Sans font license
-Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: Open Sans
-Source: https://www.opensans.com/
-
-Files: *
-Copyright:
- Digitized data copyright (c) 2010-2011, Google Corporation.
-License: Apache-2.0
-
-Files: debian/*
-Copyright:
- Copyright (c) 2017, Gregor Riepl <onitake@gmail.com>
-License: Apache-2.0
-
-License: Apache-2.0
- Licensed under the Apache License, Version 2.0 (the "License");
- you may not use this file except in compliance with the License.
- You may obtain a copy of the License at
- .
-       http://www.apache.org/licenses/LICENSE-2.0
- .
- Unless required by applicable law or agreed to in writing, software
- distributed under the License is distributed on an "AS IS" BASIS,
- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- See the License for the specific language governing permissions and
- limitations under the License.
- .
- On Debian systems, the complete text of the Apache License Version 2.0
- can be found in `/usr/share/common-licenses/Apache-2.0'.
-
--->
