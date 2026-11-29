@@ -150,6 +150,44 @@ img{display:block;pointer-events:none;user-select:none}
 }
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.game[data-mode="pattern"] .park{--side:clamp(190px,20.5%,310px)}
+.game[data-mode="pattern"] :is(.queue,.sample){
+  align-self:start;min-height:0;padding:14px 10px 12px;
+}
+.game[data-mode="pattern"] .queue{grid-template-rows:auto minmax(0,1fr);gap:8px}
+.game[data-mode="pattern"] .heroes{
+  display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(5,minmax(0,1fr));width:min(100%,192px);
+  min-height:0;margin:0 auto;gap:6px;
+}
+.game[data-mode="pattern"] .hero{
+  align-self:center;justify-self:center;height:100%;width:auto;
+  min-height:0;max-width:100%;max-height:none;padding:3px;
+}
+.game[data-mode="pattern"] .sample-map .portrait{width:92%;height:92%;min-height:0}
+@media(min-width:881px){
+  .game[data-mode="pattern"] :is(.queue,.sample){
+    --panel-offset:clamp(14px,6vh,54px);
+    margin-top:var(--panel-offset);height:min(548px,calc(100% - var(--panel-offset)));
+  }
+  .game[data-mode="pattern"] .sample-map{max-width:290px}
+  .game[data-mode="pattern"] .map-spot{width:21.4%}
+}
+@media(max-width:880px){
+  .game[data-mode="pattern"] .park{
+    grid-template:"controls controls" auto "heroes sample" auto "stage stage" auto / repeat(2,minmax(0,1fr));
+  }
+  .game[data-mode="pattern"] :is(.queue,.sample){height:clamp(268px,54vw,372px);padding:8px}
+  .game[data-mode="pattern"] .sample{grid-template-rows:auto minmax(0,1fr);row-gap:8px}
+  .game[data-mode="pattern"] .panel-icon{display:none}
+  .game[data-mode="pattern"] .sample-map{
+    grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:repeat(5,minmax(0,1fr));max-width:192px;
+    align-self:stretch;min-height:0;gap:6px;margin:0 auto;padding:0;
+  }
+  .game[data-mode="pattern"] .map-spot{height:100%;min-height:0}
+}
 </style>
 </head>
 <body>
