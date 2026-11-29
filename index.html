@@ -81,7 +81,6 @@ img{display:block;pointer-events:none;user-select:none}
 .feedback[data-tone="wrong"]{color:#9a343f}
 .feedback[data-tone="success"]{color:#27614a}
 .ticket-preview{display:grid;align-items:center;flex:1;min-height:100px;margin:20px 0;padding:16px;border:1px solid #e0c9e680;border-radius:20px;background:#fbf5fc88;text-align:center}
-.ticket-preview p{color:var(--muted);font-size:14px}
 .active-ticket{display:grid;gap:8px;justify-items:center}
 .active-ticket .portrait{width:min(170px,100%);height:154px;object-fit:contain}
 .active-ticket .ticket{width:min(188px,100%);min-height:74px;padding:7px 12px;font-size:clamp(28px,3vw,39px);--star-size:22px}
@@ -128,7 +127,6 @@ img{display:block;pointer-events:none;user-select:none}
  .sample-progress{grid-column:2;grid-row:1;padding:0;border:0;background:none}
  .progress-text{font-size:12px}
  .ticket-preview{grid-column:1/-1;grid-row:2;min-height:48px;height:48px;margin:6px 0 0;padding:3px 8px;border-radius:11px}
- .ticket-preview p{font-size:12px}
  .active-ticket{height:40px;display:flex;justify-content:center;align-items:center}
  .active-ticket .portrait{width:33px;height:39px}
  .active-ticket .ticket{width:auto;min-height:30px;padding:3px 8px;font-size:21px;--star-size:12px}
@@ -191,6 +189,7 @@ img{display:block;pointer-events:none;user-select:none}
   :root:fullscreen .park{height:100dvh;min-height:500px;grid-template-rows:auto auto minmax(230px,1fr)}
   :root:fullscreen .game[data-mode="pattern"] :is(.queue,.sample){height:clamp(170px,32dvh,300px)}
 }
+.ticket-preview:has(.count-hero[hidden]){visibility:hidden}
 </style>
 </head>
 <body>
@@ -223,7 +222,6 @@ img{display:block;pointer-events:none;user-select:none}
           </svg>
         </div>
         <div class="ticket-preview" id="ticket-preview" hidden>
-          <p id="ticket-prompt">Выбери героя, чтобы рассмотреть его билет.</p>
           <button class="active-ticket count-hero" id="count-hero" type="button" aria-describedby="mode-tip" hidden></button>
         </div>
         <div class="sample-progress">
@@ -330,7 +328,6 @@ const modeTitle = document.getElementById("sample-title");
 const modeTip = document.getElementById("mode-tip");
 const modeButtons = [...document.querySelectorAll(".mode")];
 const ticketPreview = document.getElementById("ticket-preview");
-const ticketPrompt = document.getElementById("ticket-prompt");
 const countHero = document.getElementById("count-hero");
 const queue = document.getElementById("queue");
 const heroes = document.getElementById("heroes");
@@ -500,8 +497,6 @@ function select(index, showMessage = true) {
   stage.classList.toggle("has-selection", mode === "pattern" && selected !== null);
   heroButtons.forEach((hero, animalIndex) => hero.setAttribute("aria-pressed", String(animalIndex === selected)));
   const showTicketHero = mode !== "pattern" && index !== null;
-  ticketPrompt.hidden = showTicketHero;
-  ticketPrompt.textContent = "Все герои на местах!";
   countHero.hidden = !showTicketHero;
   if (showTicketHero) {
     const animal = animals[index];
@@ -624,13 +619,13 @@ function placeSelected(seatIndex, fromDrag = false) {
   renderSeat(seatIndex);
   heroButtons[animalIndex].disabled = true;
   const filled = renderProgress();
+  announce("", "default", false);
   select(mode === "pattern" ? null : (queueOrder[filled] ?? null), false);
   if (filled === animals.length) {
     startRide();
     if (restoreKeyboardFocus) document.getElementById("restart").focus({preventScroll:true});
     return;
   }
-  announce(animals[animalIndex].name + " на месте!", "success");
   if (restoreKeyboardFocus) {
     const next = mode === "pattern" ? heroes.querySelector(".hero:not(:disabled)") : countHero;
     next?.focus({preventScroll:true});
@@ -656,7 +651,6 @@ function celebrate() {
 
 function startRide() {
   phase = "riding";
-  announce("Ура! Все на местах. Карусель поехала!", "success");
   if (!reducedMotion.matches) celebrate();
   const duration = reducedMotion.matches ? 380 : 6900;
   const degrees = 720;
@@ -672,7 +666,6 @@ function startRide() {
     }
     wheel.style.setProperty("--angle", "0deg");
     phase = "done";
-    announce("Молодец! Все герои прокатились.", "success");
   }
   animationFrame = requestAnimationFrame(frame);
 }
