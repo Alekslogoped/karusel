@@ -31,7 +31,7 @@ img{display:block;pointer-events:none;user-select:none}
 .mode:hover{background:#fff8f4}
 .mode[aria-pressed="true"]{border-color:#ead9ec;background:#fffdfa;color:#673e80;box-shadow:0 2px 4px #683b3210}
 .stage{grid-area:stage;position:relative;isolation:isolate;container-type:size;min-width:0;min-height:0}
-.wheel{--angle:0deg;position:absolute;z-index:2;width:min(110cqw,calc(116cqh - 5px),854px);aspect-ratio:1;bottom:-3cqh;left:50%;transform:translateX(-50%);isolation:isolate}
+.wheel{--angle:0deg;position:absolute;z-index:2;width:min(110cqw,calc(116cqh - 5px),854px);aspect-ratio:1;bottom:1.5cqh;left:50%;transform:translateX(-50%);isolation:isolate}
 .wheel-support,.wheel-frame,.axle{position:absolute;pointer-events:none;object-fit:contain}
 .wheel-support{width:47.15%;top:44%;left:50%;transform:translateX(-50%)}
 .rotor{position:absolute;inset:0;z-index:1;transform-origin:50% 46%;transform:rotate(var(--angle))}
@@ -70,7 +70,7 @@ img{display:block;pointer-events:none;user-select:none}
 .map-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .map-spot{position:absolute;transform:translate(-50%,-50%);width:19.3%;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--cabin) 48%,white);border-radius:14px;background:var(--cabin-wash);box-shadow:0 2px 0 #74546410;display:grid;place-items:center}
 .map-spot .portrait{width:85%;height:89%;object-fit:contain}
-.map-spot .number{position:absolute;right:-4px;top:-4px;width:23px;font-size:12px}
+.map-spot .number{position:absolute;left:var(--badge-x);top:var(--badge-y);width:14px;font-size:9px;line-height:1;border-width:1px;transform:translate(-50%,-50%) translate(var(--badge-dx),var(--badge-dy))}
 .sample-progress{padding:13px 13px 12px;border:1px solid #ede1f1;border-radius:15px;background:#f8f2fa;display:grid;gap:8px}
 .progress-text{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#60436e}
 .progress-count{flex:none;padding:2px 7px;border-radius:7px;background:#eee1f4;font-variant-numeric:tabular-nums}
@@ -123,7 +123,8 @@ img{display:block;pointer-events:none;user-select:none}
  .sample .tip,.map-lines,.progress-track,.progress-text span:first-child,.feedback{display:none}
  .sample-map{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;max-width:none;aspect-ratio:auto;margin:8px 0 0;padding-top:3px}
  .map-spot{position:relative;left:auto!important;top:auto!important;transform:none;width:100%;height:40px;aspect-ratio:auto;border-radius:10px}
- .map-spot .number{width:17px;right:-3px;top:-4px;font-size:10px}
+ .map-spot{grid-template-columns:minmax(0,1fr) 14px;gap:1px;padding-inline:2px}
+ .map-spot .number{position:static;transform:none}
  .sample-progress{grid-column:2;grid-row:1;padding:0;border:0;background:none}
  .progress-text{font-size:12px}
  .ticket-preview{grid-column:1/-1;grid-row:2;min-height:48px;height:48px;margin:6px 0 0;padding:3px 8px;border-radius:11px}
@@ -137,7 +138,7 @@ img{display:block;pointer-events:none;user-select:none}
  .count-hero .hero-name{align-self:end;font-size:14px}
  .count-hero .ticket{align-self:start;width:114px;min-height:42px;padding:3px 6px;--star-size:16px}
  .stage{margin-inline:-3px}
- .wheel{width:min(109cqw,calc(112cqh - 5px),628px)}
+ .wheel{width:min(109cqw,calc(106cqh - 5px),628px);bottom:-.5cqh}
  .stage-note{top:0;left:4px;max-width:calc(100% - 8px);font-size:11px;padding:5px 7px}
  .queue{gap:5px;padding:6px 9px 8px}
  .heroes{width:min(100%,340px);justify-self:center}
@@ -414,6 +415,14 @@ function buildBoard() {
     sample.className = "map-spot";
     sample.setAttribute("role", "img");
     position(sample, index, 37);
+    const angle = cabinAngle(index);
+    const outwardX = Math.cos(angle);
+    const outwardY = Math.sin(angle);
+    const edge = Math.max(Math.abs(outwardX), Math.abs(outwardY));
+    sample.style.setProperty("--badge-x", (50 + 50 * outwardX / edge) + "%");
+    sample.style.setProperty("--badge-y", (50 + 50 * outwardY / edge) + "%");
+    sample.style.setProperty("--badge-dx", (10 * outwardX / edge) + "px");
+    sample.style.setProperty("--badge-dy", (10 * outwardY / edge) + "px");
     sampleMap.append(sample);
     samples.push(sample);
 
