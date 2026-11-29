@@ -20,7 +20,7 @@ img{display:block;pointer-events:none;user-select:none}
 .app{width:min(calc(100% - 28px),1660px);margin:auto;padding:14px 0}
 .icon{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .game{display:grid;gap:12px}
-.park{display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--side);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"controls controls controls" "heroes stage sample";--side:clamp(185px,21%,304px);gap:10px 16px;position:relative;isolation:isolate;overflow:hidden;height:clamp(610px,calc(100svh - 28px),980px);padding:14px 16px 16px;border:1px solid #d5e5d9;border-radius:25px;background:#b0e1f2 var(--park-image) center bottom/cover no-repeat;box-shadow:var(--shadow)}
+.park{display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--side);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"controls controls controls" "heroes stage sample";--side:clamp(175px,19%,286px);gap:10px 16px;position:relative;isolation:isolate;overflow:hidden;height:clamp(610px,calc(100svh - 28px),980px);padding:14px 16px 16px;border:1px solid #d5e5d9;border-radius:25px;background:#b0e1f2 var(--park-image) center bottom/cover no-repeat;box-shadow:var(--shadow)}
 .park::after{content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px #ffffff36;z-index:8}
 .game-controls{grid-area:controls;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;z-index:4}
 .game-actions{display:flex;align-items:center;gap:8px}
@@ -32,7 +32,7 @@ img{display:block;pointer-events:none;user-select:none}
 .mode:hover{background:#fff8f4}
 .mode[aria-pressed="true"]{border-color:#ead9ec;background:#fffdfa;color:#673e80;box-shadow:0 2px 4px #683b3210}
 .stage{grid-area:stage;position:relative;isolation:isolate;container-type:size;min-width:0;min-height:0}
-.wheel{--angle:0deg;position:absolute;z-index:2;width:min(118cqw,calc(111cqh - 5px),802px);aspect-ratio:1;bottom:-3cqh;left:50%;transform:translateX(-50%);isolation:isolate}
+.wheel{--angle:0deg;position:absolute;z-index:2;width:min(109cqw,calc(111cqh - 5px),802px);aspect-ratio:1;bottom:-3cqh;left:50%;transform:translateX(-50%);isolation:isolate}
 .wheel-support,.wheel-frame,.axle{position:absolute;pointer-events:none;object-fit:contain}
 .wheel-support{width:47.15%;top:44%;left:50%;transform:translateX(-50%)}
 .rotor{position:absolute;inset:0;z-index:1;transform-origin:50% 46%;transform:rotate(var(--angle))}
